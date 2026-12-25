@@ -75,10 +75,6 @@ walls crumble below about 2,500 m, and the hammer can set off small earthquakes 
 gas and water are hidden: watch for the bubbles and drops above them. Conditions (`COND`) and bonuses (`BOON`)
 are lists in `geology.js`; saves store conditions by position.
 
-## Creatures
-
-An invented creature waits near the bottom of every hole. Dodge its attack, then drill into its head.
-
 ## Towns
 
 Each of the 15 towns has its own homes, landmarks and life. Coins buy four buildings per town, and the
