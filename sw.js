@@ -11,8 +11,11 @@ self.addEventListener('install', e => e.waitUntil((async () => {
 
 // Other sites on the same github.io address can have caches too, so only this game's own old caches are removed.
 self.addEventListener('activate', e => e.waitUntil((async () => {
+  const update = (await caches.keys()).some(k => k.startsWith(PREFIX) && k !== CACHE);
   for (const k of await caches.keys()) if (k.startsWith(PREFIX) && k !== CACHE) await caches.delete(k);
   await self.clients.claim();
+  // Pages from before version 7 cannot reload themselves, so they are reloaded from here. Newer ones answer and choose a good moment.
+  if (update) for (const c of await self.clients.matchAll({ type: 'window' })) { const yes = await new Promise(ok => { const m = new MessageChannel(); m.port1.onmessage = () => ok(true); c.postMessage('can-reload', [m.port2]); setTimeout(() => ok(false), 1500); }); if (!yes) c.navigate(c.url).catch(() => {}); }
 })()));
 
 self.addEventListener('fetch', e => {

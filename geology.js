@@ -7,7 +7,7 @@
    More about sources and what is estimated: README.md. New sites go at the end, saves store the position.
 
    at = [longitude, latitude], pin = label offset on the map in pixels, need = stars to unlock, lv = difficulty,
-   land = scenery, tp = temperature points [depth, degrees C] where a straight line would be wrong, fin = bottom message. */
+   land = scenery, tp = temperature points [depth, degrees C] where a straight line would be wrong, fin = bottom message, boss = [name, kind, two colours] of the invented creature. */
 const GEO = {
   // c, k, h = main, dark and light colour. v = drilling speed. b = what blocks the way. o = what can turn up.
   ROCK: {
@@ -48,7 +48,7 @@ const GEO = {
   },
   // cas = casing points and end = target, both in game metres; bot = real target depth; t = [surface, bottom] in degrees C
   SITES: [
-    { n: 'Bad Cannstatt', fact: 'More than 500 litres of mineral water flow out here every second. Vines grow above the Neckar.', at: [9.22, 48.81], pin: [-104, -25], need: 0, lv: 0, land: 'vine', town: 'Bad Cannstatt', sub: 'Stuttgart, mineral springs', end: 420, bot: 477, t: [10, 28], mul: 1, cas: [95, 305],
+    { n: 'Bad Cannstatt', boss: ['Mastodonsaurus', 'newt', '#7f8f4a', '#5f6d36'], fact: 'More than 500 litres of mineral water flow out here every second. Vines grow above the Neckar.', at: [9.22, 48.81], pin: [-104, -25], need: 0, lv: 0, land: 'vine', town: 'Bad Cannstatt', sub: 'Stuttgart, mineral springs', end: 420, bot: 477, t: [10, 28], mul: 1, cas: [95, 305],
       about: 'Mineral water under pressure, karst and natural CO₂. Modelled on the Hofrat Seyffer spring: 477 m deep, about 28 °C at the bottom.',
       l: [
         { r: 'grav', d: 0, p: 0, n: 'Neckar gravel', s: 'River cobbles and spring limestone' },
@@ -60,7 +60,7 @@ const GEO = {
         { r: 'bunt', d: 245, p: 305, n: 'Buntsandstein', s: 'Desert river sandstone with quartz pebbles' },
         { r: 'rotl', d: 440, p: 375, n: 'Rotliegend', s: 'Red rubble from a vanished mountain range' },
         { r: 'gneis', d: 470, p: 400, n: 'Crystalline basement', s: 'The old crust. Nearly there!' } ] },
-    { n: 'Böblingen', fact: 'Two lakes and a church on the hill. Heat probes drilled into anhydrite cracked many homes here.', at: [9.01, 48.68], pin: [-120, 24], need: 2, lv: 1, land: 'lakes', sub: 'Gipskeuper country', end: 480, bot: 675, t: [9, 37], mul: 1.15, cas: [195, 365],
+    { n: 'Böblingen', boss: ['The Anhydrite Worm', 'worm', '#e9e2ea', '#bfb3c4'], fact: 'Two lakes and a church on the hill. Heat probes drilled into anhydrite cracked many homes here.', at: [9.01, 48.68], pin: [-120, 24], need: 2, lv: 1, land: 'lakes', sub: 'Gipskeuper country', end: 480, bot: 675, t: [9, 37], mul: 1.15, cas: [195, 365],
       about: 'A thick Gipskeuper with real anhydrite. Leaking heat probes here lifted houses by up to about half a metre. The B2 borehole found basement at 675 m and 37 °C.',
       l: [
         { r: 'loess', d: 0, p: 0, n: 'Loess loam', s: 'Ice Age dust. The mole lives here' },
@@ -73,7 +73,7 @@ const GEO = {
         { r: 'bunt', d: 330, p: 365, n: 'Buntsandstein', s: 'Desert river sandstone with quartz pebbles' },
         { r: 'rotl', d: 590, p: 435, n: 'Rotliegend', s: 'Red rubble from a vanished mountain range' },
         { r: 'gneis', d: 668, p: 462, n: 'Crystalline basement', s: 'The old crust. Nearly there!' } ] },
-    { n: 'Bruchsal', fact: 'A baroque palace with a grand staircase. Hot water from 2.5 km down already heats buildings here.', at: [8.6, 49.12], pin: [-84, -74], need: 4, lv: 2, land: 'palace', sub: 'Upper Rhine Graben', end: 560, bot: 2542, t: [11, 135], mul: 1.4, cas: [250, 385],
+    { n: 'Bruchsal', boss: ['The Salt Worm', 'worm', '#e89aa8', '#b8606f'], fact: 'A baroque palace with a grand staircase. Hot water from 2.5 km down already heats buildings here.', at: [8.6, 49.12], pin: [-84, -74], need: 4, lv: 2, land: 'palace', sub: 'Upper Rhine Graben', end: 560, bot: 2542, t: [11, 135], mul: 1.4, cas: [250, 385],
       about: 'The crust is torn open here and the heat is close. Faults, gas and salty water at 135 °C. Modelled on the Bruchsal geothermal plant, 2,542 m deep.',
       l: [
         { r: 'grav', d: 0, p: 0, n: 'Rhine gravel', s: 'Alpine cobbles, delivered by the river' },
@@ -83,7 +83,7 @@ const GEO = {
         { r: 'omk', d: 2030, p: 335, n: 'Muschelkalk', s: 'Fractured limestone. Watch your mud' },
         { r: 'bunt', d: 2150, p: 385, n: 'Buntsandstein', s: 'Hot water in the cracks. This is why we came', x: ['hot', 'hot', 'fault'] },
         { r: 'rotl', d: 2440, p: 490, n: 'Upper Permian', s: 'Broken red rubble with the hottest water', x: ['hot', 'hot'] } ] },
-    { n: 'Bad Urach', fact: 'A half-timbered town below the Swabian Alb, with a castle ruin and a waterfall.', at: [9.38, 48.5], pin: [-96, 73], need: 6, lv: 3, land: 'alb', sub: 'Swabian Alb', end: 640, bot: 4445, t: [9, 170], mul: 1.7, cas: [140, 330, 450], dragon: 1,
+    { n: 'Bad Urach', boss: ['The Basement Worm', 'worm', '#8d6fb0', '#5f4680'], fact: 'A half-timbered town below the Swabian Alb, with a castle ruin and a waterfall.', at: [9.38, 48.5], pin: [-96, 73], need: 6, lv: 3, land: 'alb', sub: 'Swabian Alb', end: 640, bot: 4445, t: [9, 170], mul: 1.7, cas: [140, 330, 450], dragon: 1,
       about: 'Unusually hot ground beside an extinct volcano field. The Urach 3 research borehole reached 4,445 m and 170 °C. Nobody has explained all of the heat.',
       l: [
         { r: 'grav', d: 0, p: 0, n: 'Valley gravel', s: 'Limestone rubble from the Alb cliffs' },
@@ -97,7 +97,7 @@ const GEO = {
         { r: 'bunt', d: 841, p: 330, n: 'Buntsandstein', s: 'Only about 50 m thick here' },
         { r: 'rotl', d: 896, p: 365, n: 'Permian and Carboniferous', s: 'A hidden basin, 700 m of red rubble' },
         { r: 'gneis', d: 1602, p: 450, n: 'Gneiss', s: 'Hot, hard and folded. It smells of smoke' } ] },
-    { n: 'Krafla', fact: 'The power station has run since 1978 and makes up to 60 MW. Round huts protect the wells.', sub: 'Iceland, IDDP-1', at: [-16.76, 65.72], pin: [-92, -12], need: 3, lv: 2, land: 'volcano', end: 500, bot: 2100, t: [4, 900], tp: [[0, 4], [1400, 200], [2000, 340], [2075, 500], [2100, 900]], mul: 1.3, cas: [170, 330], fin: 'You drilled into magma. Nobody planned that.', bottom: 'magma',
+    { n: 'Krafla', boss: ['The Lava Worm', 'worm', '#ff6a2b', '#8f1f12'], fact: 'The power station has run since 1978 and makes up to 60 MW. Round huts protect the wells.', sub: 'Iceland, IDDP-1', at: [-16.76, 65.72], pin: [-92, -12], need: 3, lv: 2, land: 'volcano', end: 500, bot: 2100, t: [4, 900], tp: [[0, 4], [1400, 200], [2000, 340], [2075, 500], [2100, 900]], mul: 1.3, cas: [170, 330], fin: 'You drilled into magma. Nobody planned that.', bottom: 'magma',
       about: 'In 2009 the IDDP-1 well ran straight into 900 °C magma at about 2,100 m. Later it made steam at 450 °C, the hottest geothermal well of its time.',
       l: [
         { r: 'lava', d: 0, p: 0, n: 'Basalt lava', s: 'Young, cracked and full of holes' },
@@ -105,7 +105,7 @@ const GEO = {
         { r: 'lava', d: 900, p: 170, n: 'Older lavas', s: 'Hot water runs along the cracks' },
         { r: 'dol', d: 1362, p: 270, n: 'Intrusions', s: 'Magma that got stuck. Expect losses' },
         { r: 'contact', d: 2000, p: 420, n: 'Baked rock', s: '500 °C. Something very hot is close' } ] },
-    { n: 'Chicxulub', fact: 'Progreso has one of the longest piers in the world. The crater of the dinosaur asteroid lies below.', town: 'Progreso', sub: 'Mexico, hole M0077A', at: [-89.95, 21.45], pin: [-30, 46], need: 4, lv: 2, land: 'sea', hot: 1, end: 480, bot: 1335, t: [26, 67], mul: 1.35, cas: [150, 270], fin: 'Shocked granite from the crater ring. Sorry, dinosaurs.',
+    { n: 'Chicxulub', boss: ['Grumpy T. rex', 'rex', '#e6dcc0', '#b3a47e'], fact: 'Progreso has one of the longest piers in the world. The crater of the dinosaur asteroid lies below.', town: 'Progreso', sub: 'Mexico, hole M0077A', at: [-89.95, 21.45], pin: [-30, 46], need: 4, lv: 2, land: 'sea', hot: 1, end: 480, bot: 1335, t: [26, 67], mul: 1.35, cas: [150, 270], fin: 'Shocked granite from the crater ring. Sorry, dinosaurs.',
       about: 'The crater of the asteroid that ended the age of dinosaurs, 66 million years ago. In 2016 scientists drilled from a platform at sea into its inner ring.',
       l: [
         { r: 'omk', d: 0, p: 0, c: '#d8cfae', k: '#b7ad8b', h: '#f2ecd4', n: 'Young limestone', s: 'Yucatán karst. The mud ran away here in real life too' },
@@ -113,7 +113,7 @@ const GEO = {
         { r: 'suev', d: 617, p: 210, n: 'Suevite', s: 'Smashed rock and glass, washed in by the returning sea' },
         { r: 'melt', d: 722, p: 270, n: 'Impact melt', s: 'Rock that was liquid for a short, bad time' },
         { r: 'gran', d: 747, p: 310, n: 'Shocked granite', s: 'Lifted from kilometres down within minutes', x: ['cave'] } ] },
-    { n: 'Larderello', fact: 'In 1904 a prince lit a few light bulbs with steam here. It was the first geothermal power in the world.', sub: 'Tuscany, Venelle-2', at: [10.87, 43.24], pin: [-10, 72], need: 5, lv: 3, land: 'tuscany', end: 520, bot: 2909, t: [14, 500], tp: [[0, 14], [2200, 350], [2909, 500]], mul: 1.45, cas: [190, 330], fin: 'More than 500 °C. The thermometer gave up.',
+    { n: 'Larderello', boss: ['The Steam Worm', 'worm', '#d9c9b0', '#a08a6c'], fact: 'In 1904 a prince lit a few light bulbs with steam here. It was the first geothermal power in the world.', sub: 'Tuscany, Venelle-2', at: [10.87, 43.24], pin: [-10, 72], need: 5, lv: 3, land: 'tuscany', end: 520, bot: 2909, t: [14, 500], tp: [[0, 14], [2200, 350], [2909, 500]], mul: 1.45, cas: [190, 330], fin: 'More than 500 °C. The thermometer gave up.',
       about: 'The birthplace of geothermal power: steam lit five light bulbs here in 1904. The Venelle-2 well was deepened to 2,909 m in 2017 and passed 500 °C.',
       l: [
         { r: 'flysch', d: 0, p: 0, n: 'Flysch', s: 'Shale and sandstone. The lid on the steam' },
@@ -121,7 +121,7 @@ const GEO = {
         { r: 'phyl', d: 1000, p: 190, n: 'Phyllite', s: 'Silky old slate. The steam sits in its cracks' },
         { r: 'phyl', d: 2200, p: 330, c: '#574f5c', k: '#3e3743', h: '#8a7f91', n: 'Deep phyllite', s: 'Over 350 °C. The old well ended here', x: ['hot'] },
         { r: 'contact', d: 2700, p: 430, n: 'The K horizon', s: 'A mysterious echo seen from the surface' } ] },
-    { n: 'Lake Vostok', build: [
+    { n: 'Lake Vostok', boss: ['The Ice Worm', 'worm', '#8fd6f2', '#4f9cc4'], build: [
       { n: 'Station sauna', t: 'One more heart for holes here', c: 260, deep: 500 }, { n: 'Ice core lab', t: '25 coins after every hole, anywhere', c: 340, deep: 1500 },
       { n: 'Insulated hall', t: 'Homes need 15% less heat', c: 560, deep: 2500 }, { n: 'Wind turbine', t: 'Hammer fills 30% faster here', c: 800, deep: 3500 } ], fact: 'The coldest place ever measured on the ground: −89.2 °C in July 1983. About 15 people stay for the winter.', town: 'Vostok Station', sub: 'Antarctica, hole 5G', at: [106.84, -78.46], pin: [-10, -52], need: 7, lv: 3, land: 'antarctic', end: 560, bot: 3769, t: [-55, -3], tp: [[0, -55], [2700, -24], [3600, -5], [3769, -3]], mul: 1.55, cas: [180, 390], fin: 'A lake no one had touched for millions of years.', bottom: 'lake',
       about: 'No rock at all, only ice. The hole reached a lake under 3,769 m of ice in 2012. The ice holds a climate record of 420,000 years.',
@@ -132,7 +132,7 @@ const GEO = {
         { r: 'wice', d: 3000, p: 290, n: 'Warm ice', s: 'Only a few degrees below zero. It sticks to the drill' },
         { r: 'wice', d: 3310, p: 390, c: '#7fb4cc', n: 'Folded ice', s: 'More than a million years old and all mixed up' },
         { r: 'ice', d: 3539, p: 470, c: '#7cc3e6', k: '#58a8d0', n: 'Lake ice', s: 'Frozen lake water. Slowly now', x: ['water', 'water'] } ] },
-    { n: 'Olkaria', fact: 'The power plants stand in Hell\'s Gate National Park, between giraffes, zebras and buffalo.', sub: 'Kenya, well OW-703', at: [36.3, -0.89], pin: [58, 30], need: 8, lv: 3, land: 'savanna', hot: 1, end: 540, bot: 2200, t: [20, 330], tp: [[0, 20], [1200, 300], [2200, 330]], mul: 1.7, cas: [210, 350], fin: '330 °C. Lights on in Nairobi!',
+    { n: 'Olkaria', boss: ['The Rift Worm', 'worm', '#e0a23f', '#9a5f1f'], fact: 'The power plants stand in Hell\'s Gate National Park, between giraffes, zebras and buffalo.', sub: 'Kenya, well OW-703', at: [36.3, -0.89], pin: [58, 30], need: 8, lv: 3, land: 'savanna', hot: 1, end: 540, bot: 2200, t: [20, 330], tp: [[0, 20], [1200, 300], [2200, 330]], mul: 1.7, cas: [210, 350], fin: '330 °C. Lights on in Nairobi!',
       about: 'Africa is tearing apart along the Rift Valley, and the heat comes up. Olkaria is one of the largest geothermal fields on Earth. Here zebras graze next to steam pipes.',
       l: [
         { r: 'pyro', d: 0, p: 0, n: 'Ash and rhyolite', s: 'Fresh from the neighbouring volcanoes' },
@@ -140,7 +140,7 @@ const GEO = {
         { r: 'lava', d: 714, p: 210, n: 'Olkaria basalt', s: 'The cap that keeps the steam in' },
         { r: 'trach', d: 1158, p: 300, n: 'Plateau trachyte', s: 'The reservoir. Catch the steam!', x: ['hot'] },
         { r: 'trach', d: 1900, p: 460, c: '#6f6a72', k: '#524d55', h: '#9d97a1', n: 'Deep trachyte', s: 'Veins of old magma run through here', x: ['magma'] } ] },
-    { n: 'San Andreas', fact: 'Parkfield sits right beside the San Andreas Fault. Quakes damaged its bridge in 1934 and 1966.', town: 'Parkfield', sub: 'California, SAFOD', at: [-120.55, 35.97], pin: [-40, 44], need: 10, lv: 4, land: 'gold', hot: 1, end: 580, bot: 3997, t: [18, 115], tp: [[0, 18], [2160, 93], [3997, 115]], mul: 1.85, cas: [130, 330], fin: 'Through the San Andreas Fault and still in one piece!',
+    { n: 'San Andreas', boss: ['The Fault Worm', 'worm', '#4fae8a', '#2c6f56'], fact: 'Parkfield sits right beside the San Andreas Fault. Quakes damaged its bridge in 1934 and 1966.', town: 'Parkfield', sub: 'California, SAFOD', at: [-120.55, 35.97], pin: [-40, 44], need: 10, lv: 4, land: 'gold', hot: 1, end: 580, bot: 3997, t: [18, 115], tp: [[0, 18], [2160, 93], [3997, 115]], mul: 1.85, cas: [130, 330], fin: 'Through the San Andreas Fault and still in one piece!',
       about: 'SAFOD drilled right through the San Andreas Fault near Parkfield, where the plates creep past each other and small earthquakes never stop.',
       l: [
         { r: 'flysch', d: 0, p: 0, c: '#c9ab72', k: '#a58955', h: '#e6cf9f', n: 'Young sediments', s: 'Sand and gravel from the hills' },
@@ -150,7 +150,7 @@ const GEO = {
         { r: 'lias', d: 3150, p: 410, x: ['fault', 'fault'], n: 'Great Valley shale', s: 'You can feel the ground humming' },
         { r: 'green', d: 3300, p: 460, o: ['fault', 'fault', 'fault', 'gas', 'clay'], n: 'San Andreas Fault', s: 'It is moving. Hold on tight!' },
         { r: 'lias', d: 3353, p: 520, n: 'North American plate', s: 'Welcome to the other side' } ] },
-    { n: 'Habanero', fact: 'Innamincka is a tiny outback settlement. A 1 MW test power plant ran near here in 2013.', town: 'Innamincka', sub: 'Australia, Cooper Basin', at: [140.75, -27.82], pin: [-48, 46], need: 12, lv: 4, land: 'outback', hot: 1, end: 600, bot: 4421, t: [25, 245], mul: 2, cas: [200, 380], fin: 'Hot granite, 245 °C. As spicy as the name.',
+    { n: 'Habanero', boss: ['The Chili Worm', 'worm', '#e8322a', '#8f1712'], fact: 'Innamincka is a tiny outback settlement. A 1 MW test power plant ran near here in 2013.', town: 'Innamincka', sub: 'Australia, Cooper Basin', at: [140.75, -27.82], pin: [-48, 46], need: 12, lv: 4, land: 'outback', hot: 1, end: 600, bot: 4421, t: [25, 245], mul: 2, cas: [200, 380], fin: 'Hot granite, 245 °C. As spicy as the name.',
       about: 'All wells here were named after chillies. The granite is hot because it is slightly radioactive and lies under a thick blanket of sediment. Water in it stood under huge pressure.',
       l: [
         { r: 'loess', d: 0, p: 0, c: '#c9683a', k: '#a8502a', h: '#e89a6b', n: 'Outback sand', s: 'Red dust, everywhere' },
@@ -158,7 +158,7 @@ const GEO = {
         { r: 'bunt', d: 1500, p: 130, c: '#c29a66', k: '#9d7a4c', h: '#e3c597', n: 'Artesian sandstone', s: 'The Great Artesian Basin. Water under pressure', x: ['water', 'water', 'water'] },
         { r: 'coal', d: 2300, p: 200, n: 'Cooper Basin coal', s: 'The blanket that keeps the granite hot. And gas' },
         { r: 'gran', d: 3670, p: 380, n: 'Big Lake granite', s: 'Radioactive heat. Fluid under high pressure', x: ['water', 'water', 'hot', 'hot'] } ] },
-    { n: 'KTB', fact: 'The drilling tower is 83 m tall and still stands. You can see it from far away.', town: 'Windischeschenbach', sub: 'Bavaria, main hole', at: [12.12, 49.82], pin: [46, -64], need: 14, lv: 5, land: 'forest', end: 660, bot: 9101, t: [9, 265], mul: 2.2, cas: [150, 300, 480], fin: '9,101 m. The rock down here starts to flow.',
+    { n: 'KTB', boss: ['The Graphite Worm', 'worm', '#7d828e', '#3c3f47'], fact: 'The drilling tower is 83 m tall and still stands. You can see it from far away.', town: 'Windischeschenbach', sub: 'Bavaria, main hole', at: [12.12, 49.82], pin: [46, -64], need: 14, lv: 5, land: 'forest', end: 660, bot: 9101, t: [9, 265], mul: 2.2, cas: [150, 300, 480], fin: '9,101 m. The rock down here starts to flow.',
       about: 'Germany’s deepest hole. It was meant to go to 10 km, but at 265 °C the rock began to creep and the project had to stop. The rig still stands and can be visited.',
       l: [
         { r: 'gneis', d: 0, p: 0, n: 'Paragneiss', s: 'Once sea mud, then squeezed and folded' },
@@ -168,7 +168,7 @@ const GEO = {
         { r: 'green', d: 4000, p: 300, n: 'Amphibolite', s: 'Hard, dark and salty water in the cracks', x: ['water'] },
         { r: 'phyl', d: 6850, p: 480, c: '#4a4650', k: '#322e38', h: '#7d7785', n: 'Franconian Lineament', s: 'The big fault, now 7 km down', o: ['fault', 'fault', 'fault', 'water', 'gas'] },
         { r: 'gneis', d: 7300, p: 540, n: 'Deep gneiss', s: 'Hot enough to creep' } ] },
-    { n: 'Songke-2', fact: 'The hole lies in the Songliao Basin, home of Daqing, the largest oil field in China.', town: 'Anda', sub: 'China, Songliao Basin', at: [125.3, 46.4], pin: [-30, -48], need: 17, lv: 5, land: 'plain', end: 680, bot: 7018, t: [6, 241], mul: 2.4, cas: [180, 330, 520], fin: '7,018 m through the whole age of dinosaurs.',
+    { n: 'Songke-2', boss: ['Songliao Rex', 'rex', '#d9a87a', '#9a6a42'], fact: 'The hole lies in the Songliao Basin, home of Daqing, the largest oil field in China.', town: 'Anda', sub: 'China, Songliao Basin', at: [125.3, 46.4], pin: [-30, -48], need: 17, lv: 5, land: 'plain', end: 680, bot: 7018, t: [6, 241], mul: 2.4, cas: [180, 330, 520], fin: '7,018 m through the whole age of dinosaurs.',
       about: 'Four years of drilling through a giant Cretaceous lake. When it was finished in 2018 it was the deepest scientific land borehole in Asia. Deep down the gas held up to 27% hydrogen.',
       l: [
         { r: 'loess', d: 0, p: 0, n: 'Plain sediments', s: 'Black earth and river sand' },
@@ -177,7 +177,7 @@ const GEO = {
         { r: 'bunt', d: 2600, p: 260, c: '#94735c', k: '#745742', h: '#c0a088', n: 'Denglouku', s: 'Sandstone with hydrogen. No sparks!', gl: 'H₂', ch4: 1, x: ['gas', 'gas', 'gas'] },
         { r: 'coal', d: 3350, p: 330, n: 'Shahezi coal beds', s: 'Two and a half kilometres of swamp and lake' },
         { r: 'hyal', d: 5960, p: 520, c: '#5d5560', k: '#433c46', h: '#8c8290', n: 'Volcanic basement', s: 'Old tuff and andesite, 200 °C and more', gl: 'H₂', ch4: 1, x: ['gas', 'gas'] } ] },
-    { n: 'Bertha Rogers', fact: 'Burns Flat has a runway of more than 4 km. It is licensed as a space port.', town: 'Burns Flat', sub: 'Oklahoma, USA', at: [-99.19, 35.31], pin: [34, -50], need: 20, lv: 6, land: 'gold', hot: 1, end: 700, bot: 9583, t: [16, 246], mul: 2.7, cas: [190, 370, 550], fin: '9,583 m, and the drill is stuck in liquid sulfur.',
+    { n: 'Bertha Rogers', boss: ['The Sulfur Worm', 'worm', '#f2d53c', '#a88a14'], fact: 'Burns Flat has a runway of more than 4 km. It is licensed as a space port.', town: 'Burns Flat', sub: 'Oklahoma, USA', at: [-99.19, 35.31], pin: [34, -50], need: 20, lv: 6, land: 'gold', hot: 1, end: 700, bot: 9583, t: [16, 246], mul: 2.7, cas: [190, 370, 550], fin: '9,583 m, and the drill is stuck in liquid sulfur.',
       about: 'The deepest hole in the world in 1974, drilled in search of gas. It ended when the bit hit liquid sulfur, which set around the pipe like concrete.',
       l: [
         { r: 'red', d: 0, p: 0, n: 'Permian red beds', s: 'Dry land, salt lakes and red dust' },
@@ -185,7 +185,7 @@ const GEO = {
         { r: 'lias', d: 4000, p: 270, n: 'Pennsylvanian shale', s: 'Enormous pressure. Watch the bubbles' },
         { r: 'deep', d: 6500, p: 450, c: '#77705f', k: '#5a5446', h: '#a69e8a', n: 'Old shale and limestone', s: 'Nobody has drilled this deep before' },
         { r: 'deep', d: 8300, p: 590, n: 'Arbuckle carbonates', s: 'Yellow means liquid sulfur!', x: ['sulf', 'sulf', 'sulf'] } ] },
-    { n: 'Kola', fact: 'A nickel mining town beyond the Arctic Circle. The deepest hole on Earth is closed with a small metal lid.', town: 'Zapolyarny', sub: 'Russia, SG-3', at: [30.61, 69.4], pin: [56, 4], need: 24, lv: 7, land: 'taiga', end: 780, bot: 12262, t: [1, 180], mul: 3, cas: [170, 370, 560], fin: '12,262 m. Deepest of them all, under a lid the size of a plate.',
+    { n: 'Kola', boss: ['The Kola Howler', 'worm', '#5f8a6a', '#2f4a3a'], fact: 'A nickel mining town beyond the Arctic Circle. The deepest hole on Earth is closed with a small metal lid.', town: 'Zapolyarny', sub: 'Russia, SG-3', at: [30.61, 69.4], pin: [56, 4], need: 24, lv: 7, land: 'taiga', end: 780, bot: 12262, t: [1, 180], mul: 3, cas: [170, 370, 560], fin: '12,262 m. Deepest of them all, under a lid the size of a plate.',
       about: 'The deepest hole ever drilled into the Earth, 12,262 m after almost 20 years. It found water and tiny fossils where nobody expected them, and mud that bubbled with hydrogen.',
       l: [
         { r: 'green', d: 0, p: 0, n: 'Matert volcanics', s: 'Lava from two billion years ago' },

@@ -75,6 +75,11 @@ walls crumble below about 2,500 m, and the hammer can set off small earthquakes 
 gas and water are hidden: watch for the bubbles and drops above them. Conditions (`COND`) and bonuses (`BOON`)
 are lists in `geology.js`; saves store conditions by position.
 
+## Big moments
+
+Every hole has one or two events (a collapse that chases you, a race against Rudi, a crystal cave) and an
+invented creature near the bottom. Dash with the button, a second finger, the down arrow or S.
+
 ## Towns
 
 Each of the 15 towns has its own homes, landmarks and life. Coins buy four buildings per town, and the
@@ -104,7 +109,8 @@ darker on the way down. The note button switches only the music off.
 ## Change the game
 
 Rocks, sites, finds and drilling problems are lists in `geology.js`; the game itself is `game.js`. It is plain HTML and JavaScript with no build step. Run `python3 -m http.server` in this folder and open
-http://localhost:8000. Every push to `main` publishes the new version. New sites go at the end of the list, because saved progress is stored by position. A new file has to be added to the
+http://localhost:8000. Every push to `main` publishes the new version, and open apps
+reload themselves when no hole is being drilled. Raise `VERSION` and edit `NEWS` in `game.js` to show players what is new. New sites go at the end of the list, because saved progress is stored by position. A new file has to be added to the
 `FILES` list in `sw.js` to work offline, and to the copy step in `.github/workflows/pages.yml`.
 
 The fonts are Lilita One and Nunito; their licenses are in `fonts/`.
