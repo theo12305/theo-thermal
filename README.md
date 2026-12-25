@@ -87,6 +87,12 @@ the mood changes your pay. Town facts come from
 [KenGen](https://geothermalspa.kengen.co.ke/) (Olkaria) and Wikipedia. The drawings are simplified, and the
 number of homes is invented.
 
+## Sound
+
+The game makes every sound itself, without recordings: grinding that fits the rock and the state of the bit,
+echo that grows with depth, a warning sound for each danger, a background for each town, and music that turns
+darker on the way down. The note button switches only the music off.
+
 ## Controls
 
 | Phone | Computer | Action |
