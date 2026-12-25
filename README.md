@@ -101,7 +101,8 @@ the pipe got, how whole it is and how straight the hole is (`payOf` in `game.js`
 
 ## Towns
 
-Each of the 21 towns has its own homes, landmarks and life. Coins buy four buildings per town, and the
+Each of the 21 towns has its own homes (`HOUSE` in `game.js`), landmarks and life. People, newspapers and headlines are
+invented and live in `towns.js`. Tap a house on the start screen to hear them. The field book collects postcards. Coins buy four buildings per town, and the
 temperature you reach decides which ones: bath from 25 °C, greenhouse from 40 °C, heating or cooling plant from
 70 °C, power plant from 120 °C. Swelling anhydrite, earthquakes and gas kicks crack homes or spoil the mood, and
 the mood changes your pay. Town facts come from
