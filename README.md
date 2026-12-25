@@ -75,10 +75,9 @@ walls crumble below about 2,500 m, and the hammer can set off small earthquakes 
 gas and water are hidden: watch for the bubbles and drops above them. Conditions (`COND`) and bonuses (`BOON`)
 are lists in `geology.js`; saves store conditions by position.
 
-## Big moments
+## Creatures
 
-Every hole has one or two events (a collapse that chases you, a race against Rudi, a crystal cave) and an
-invented creature near the bottom. Dash with the button, a second finger, the down arrow or S.
+An invented creature waits near the bottom of every hole. Dodge its attack, then drill into its head.
 
 ## Towns
 
