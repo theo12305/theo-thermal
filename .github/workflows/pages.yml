@@ -26,7 +26,7 @@ jobs:
       - name: Collect the game's files
         run: |
           mkdir site
-          cp -r index.html geology.js towns.js game.js sw.js manifest.webmanifest map fonts icons site/
+          cp -r index.html geology.js rocks.js towns.js game.js sw.js manifest.webmanifest map fonts icons site/
           sed -i "s/__BUILD__/$GITHUB_SHA/" site/sw.js
       - uses: actions/upload-pages-artifact@v3
         with:

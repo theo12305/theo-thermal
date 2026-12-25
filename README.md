@@ -76,6 +76,16 @@ Stanford Geothermal Workshop 2004, and the ARENA field development plan. KTB: Er
 Turkey 2003. Songke-2: China Geology and related papers on well SK-2. Bertha Rogers:
 [AOGHS](https://aoghs.org/technology/anadarko-basin-depth). Kola: Gorbatsevich 2010 and Wikipedia.
 
+## What players learn about the rocks
+
+`rocks.js` holds a rounded age and a short text on how it formed for every layer. The rock you are in is always shown
+while drilling, and the field book lists all layers of the site. Ages follow the geological time scale. Sources for
+single sites: Vostok ice ages from [USGS OFR 02-266](https://pubs.usgs.gov/of/2002/ofr02-266/pdf/ofr02-266.pdf), the
+Shahezi beds from [EGU21-6969](https://meetingorganizer.copernicus.org/EGU21/EGU21-6969.html), Kola from Gorbatsevich
+2010, the Chicxulub granite from [this dating study](https://eprints.gla.ac.uk/241254), the San Andreas arkose from
+[this study](https://digitalcommons.usu.edu/geology_facpub/87). The others are general knowledge, rounded, and not
+checked against a source for each layer.
+
 ## World map
 
 `map/world.webp` shows geological provinces and plate boundaries, simplified and recoloured from Hasterok et
