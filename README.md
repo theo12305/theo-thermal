@@ -75,6 +75,18 @@ walls crumble below about 2,500 m, and the hammer can set off small earthquakes 
 gas and water are hidden: watch for the bubbles and drops above them. Conditions (`COND`) and bonuses (`BOON`)
 are lists in `geology.js`; saves store conditions by position.
 
+## Towns
+
+Each of the 15 towns has its own homes, landmarks and life. Coins buy four buildings per town, and the
+temperature you reach decides which ones: bath from 25 °C, greenhouse from 40 °C, heating or cooling plant from
+70 °C, power plant from 120 °C. Swelling anhydrite, earthquakes and gas kicks crack homes or spoil the mood, and
+the mood changes your pay. Town facts come from
+[USGS](https://earthquake.usgs.gov/learn/parkfield/town.html) (Parkfield),
+[GFZ](https://www.gfz.de/en/section/geomechanics-and-scientific-drilling/infrastructure/ktb-deep-crustal-lab) (KTB),
+[Landsvirkjun](https://landsvirkjun.com/powerstations/krafla) (Krafla),
+[KenGen](https://geothermalspa.kengen.co.ke/) (Olkaria) and Wikipedia. The drawings are simplified, and the
+number of homes is invented.
+
 ## Controls
 
 | Phone | Computer | Action |
