@@ -1,7 +1,7 @@
 # Theo Thermal
 
 An arcade drilling game for phone and computer. Steer a dwarf driller through the rock layers of 15 real
-boreholes, from a mineral spring in Stuttgart to the deepest hole on Earth, and bring up heat for the towns
+and 6 invented boreholes, from a mineral spring in Stuttgart to Mount Everest, and bring up heat for the towns
 above. New sites open on a geological world map.
 
 ## Install it on your phone
@@ -32,6 +32,24 @@ GitHub plan the repository also has to be public.
 | Songke-2 | Songliao Basin, China | 7,018 m | 241 °C | 17 |
 | Bertha Rogers | Oklahoma, USA | 9,583 m | 246 °C | 20 |
 | Kola | SG-3, Russia | 12,262 m | 180 °C | 24 |
+
+Six more sites follow after Kola. **These boreholes are invented**, at real places with real rocks. Target depths, most
+layer depths and all bottom temperatures are made up or rough estimates.
+
+| Site | What is real there | Invented depth | Stars to open |
+| --- | --- | --- | --- |
+| Grand Canyon | Layer order and thicknesses of the canyon wall | 2,000 m | 26 |
+| Dallol | Salt and potash in the Danakil rift | 3,000 m | 29 |
+| Vredefort | Largest known impact crater | 6,000 m | 32 |
+| Oman Mantle | Ocean crust and mantle pushed onto land | 9,000 m | 35 |
+| Yellowstone | Magma top at about 3.8 km | 3,800 m | 38 |
+| Mount Everest | Marine limestone, Yellow Band, schist, gneiss | 16,000 m | 42 |
+
+Sources: [NPS rock ages](https://www.nps.gov/articles/000/grcatime-numeric-ages.htm) and Wikipedia (Grand Canyon),
+[Frontiers in Earth Science 2023](https://www.frontiersin.org/articles/10.3389/feart.2023.1250702/full) (Dallol), Wikipedia (Vredefort),
+[Oman Drilling Project, hole CM1](https://confit.atlas.jp/guide/event/jpgu2018/subject/SCG54-P08/date) (Oman),
+[Rice University 2025](https://news.rice.edu/news/2025/inside-yellowstones-fiery-heart-rice-researchers-map-volatile-rich-cap-offering-clues) (Yellowstone),
+[Eos](https://eos.org/features/how-to-build-the-worlds-highest-mountain) (Everest).
 
 Depths are real metres, but thin layers are stretched and thick ones squeezed so that each can be played.
 The rock layers at Urach down to the Buntsandstein follow the published log. Many layer boundaries at the
@@ -83,7 +101,7 @@ the pipe got, how whole it is and how straight the hole is (`payOf` in `game.js`
 
 ## Towns
 
-Each of the 15 towns has its own homes, landmarks and life. Coins buy four buildings per town, and the
+Each of the 21 towns has its own homes, landmarks and life. Coins buy four buildings per town, and the
 temperature you reach decides which ones: bath from 25 °C, greenhouse from 40 °C, heating or cooling plant from
 70 °C, power plant from 120 °C. Swelling anhydrite, earthquakes and gas kicks crack homes or spoil the mood, and
 the mood changes your pay. Town facts come from
