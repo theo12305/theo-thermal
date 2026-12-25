@@ -39,7 +39,7 @@ other sites, surface temperatures, and the exact order of the lowest layers at B
 estimates. The towns and their homes are part of the game, not of the real projects.
 
 Each site has three stars: reach the target, warm 10 homes, warm all 20. Stars open new sites. Casing points
-let the next hole start deeper. The drilling problems below: artesian water, swelling anhydrite, lost
+let the next hole start deeper, for 30% less pay. The drilling problems below: artesian water, swelling anhydrite, lost
 circulation in karst, bit balling in clay, salt washout, gas kicks, faults, sticky warm ice, magma, liquid
 sulfur and (the good one) thermal water. Above 180 °C the drilling mud wears out faster.
 
@@ -65,6 +65,15 @@ al. 2022, *New Maps of Global Geological Provinces and Tectonic Plates*
 ([data](https://doi.org/10.5281/zenodo.5093930), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 Coastlines are from Natural Earth (public domain). It is a Miller projection; `place()` in `game.js` puts the
 pins on it from each site's longitude and latitude.
+
+## Every hole is different
+
+At each casing point you pick one of three bonuses that last for this hole only. Holes come with a condition,
+such as an old pipe or a night shift. A site with three stars opens five contract levels, each harder and
+better paid. Hard rock blunts the bit, wild steering makes a crooked hole that drags, salt can grab the pipe,
+walls crumble below about 2,500 m, and the hammer can set off small earthquakes in fault zones. Deeper down,
+gas and water are hidden: watch for the bubbles and drops above them. Conditions (`COND`) and bonuses (`BOON`)
+are lists in `geology.js`; saves store conditions by position.
 
 ## Controls
 

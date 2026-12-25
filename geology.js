@@ -224,13 +224,43 @@ const GEO = {
     { id: 'anhy', n: 'Swelling anhydrite', tip: 'White is anhydrite. Fine when dry. Never touch it wet!', t: 'With water it turns to gypsum and swells for years. In Böblingen and Staufen, leaking boreholes lifted houses by tens of centimetres.' },
     { id: 'cave', n: 'Lost circulation', tip: 'Karst cave! The mud runs away in there. Get through fast!', t: 'In karst the drilling mud vanishes into caves and cracks, and cuttings no longer come up. Heavy mud makes it worse.' },
     { id: 'clay', n: 'Bit balling', tip: 'Sticky clay! Wiggle left and right to clean the bit!', t: 'Wet clay cakes onto the bit until it only polishes the rock. Salty mud makes clay less sticky.' },
-    { id: 'salt', n: 'Salt washout', tip: 'Rock salt! Without brine the hole washes out and the bit wanders.', t: 'Fresh mud dissolves rock salt and the hole gets far too wide. Drillers switch to mud that is already full of salt.' },
+    { id: 'salt', n: 'Salt washout', tip: 'Rock salt! Without brine the hole washes out and the bit wanders.', t: 'Fresh mud dissolves rock salt and the hole gets far too wide. Drillers switch to mud that is already full of salt. Deep salt also creeps and can grab the pipe if you stay too long.' },
     { id: 'gas', n: 'Gas kick', tip: 'Bubbles! Gas ahead. Do NOT hammer it. Heavy mud holds it down.', t: 'Gas pushes the mud out of the hole, which lets in even more gas. In Cannstatt it is CO₂ from deep in the crust. In graben marl and black shale it can burn.' },
-    { id: 'fault', n: 'Fault zone', tip: 'A fault! Broken rock pushes the bit sideways. Steer against it!', t: 'The rock was torn and shifted here. At Bruchsal single steps measure 20 to 350 m. Bad for a straight hole, good for hot water.' },
+    { id: 'fault', n: 'Fault zone', tip: 'A fault! Broken rock pushes the bit sideways. Steer against it!', t: 'The rock was torn and shifted here. At Bruchsal single steps measure 20 to 350 m. Bad for a straight hole, good for hot water. Disturb it with the hammer and the ground may shake.' },
     { id: 'hot', n: 'Thermal water', tip: 'Orange is hot water in cracks. That one we want!', t: 'What geothermal drillers hope for. At Bruchsal it is 135 °C at 2,542 m and carries about 130 g of salt per litre.' },
     { id: 'wice', n: 'Warm ice', tip: 'Warm ice! It freezes onto the drill. Wiggle to shake it off!', t: 'Near its melting point, ice chips melt and freeze again on the cutters and block the drill. At Vostok this began below about 3,000 m.' },
     { id: 'magma', n: 'Magma', tip: 'MAGMA! Go around, or get wet first and it turns to glass!', t: 'IDDP-1 in Iceland hit it by surprise. Cold water in the hole froze the magma to glass.' },
-    { id: 'sulf', n: 'Liquid sulfur', tip: 'Yellow is liquid sulfur. It sets around the pipe like concrete!', t: 'This ended the Bertha Rogers well: the sulfur went solid around the drill string and the pipe twisted off.' }
+    { id: 'sulf', n: 'Liquid sulfur', tip: 'Yellow is liquid sulfur. It sets around the pipe like concrete!', t: 'This ended the Bertha Rogers well: the sulfur went solid around the drill string and the pipe twisted off.' },
+    { id: 'wall', n: 'Crumbling walls', tip: 'The walls are breaking! Rocks come in from the side!', t: 'Deep down the rock is under huge stress. The wall of the hole breaks out in pieces, which jam the pipe. The deep KTB and Kola holes fought it for years.' }
+  ],
+  // the condition of a hole. pay multiplies the heat and coins
+  COND: [
+    { id: 'plain', n: 'Quiet day', t: '', pay: 1 },
+    { id: 'old', n: 'Old pipe', t: 'One heart less, pays 50% more', pay: 1.5 },
+    { id: 'thin', n: 'Thin budget', t: '15% less mud, pays 30% more', pay: 1.3 },
+    { id: 'night', n: 'Night shift', t: 'You only see your lamp, pays 40% more', pay: 1.4 },
+    { id: 'rush', n: 'Rush order', t: 'Everything is faster, pays 30% more', pay: 1.3 },
+    { id: 'loose', n: 'Loose rock', t: 'More boulders, pays 30% more', pay: 1.3 },
+    { id: 'survey', n: 'Good survey', t: 'Gas and water show up early', pay: 1 },
+    { id: 'fresh', n: 'Fresh crew', t: 'The hammer starts full', pay: 1 },
+    { id: 'field', n: 'Hot field', t: 'Embers are worth 30% more', pay: 1 }
+  ],
+  // bonuses at casing points, for one hole. use = only offered if one of these can still turn up, once = not twice
+  BOON: [
+    { id: 'dia', n: 'Diamond bit', t: 'Wears out much slower', once: 1 },
+    { id: 'tank', n: 'Extra mud pump', t: '+12 seconds of mud, and a bigger tank' },
+    { id: 'heart', n: 'Spare parts', t: 'Repairs 1 heart and adds 1 more' },
+    { id: 'mag', n: 'Strong magnet', t: 'Pulls embers from much further away' },
+    { id: 'charge', n: 'Air compressor', t: 'Hammer is full now and fills faster', once: 1 },
+    { id: 'rich', n: 'Insulated pipe', t: 'Embers are worth 50% more', once: 1 },
+    { id: 'stab', n: 'Stabiliser', t: 'Keeps the hole straight, even in faults and salt', once: 1 },
+    { id: 'core', n: 'Core barrel', t: 'Finds pay three times as much', once: 1 },
+    { id: 'bop', n: 'Blowout preventer', t: 'Shuts in the next 2 gas kicks', use: ['gas'] },
+    { id: 'det', n: 'Gas detector', t: 'Gas and water show up early', use: ['gas', 'water', 'trap'], once: 1 },
+    { id: 'salt', n: 'Salt additive', t: 'Safe in rock salt, and clay sticks less', use: ['salt', 'clay', 'wice'], once: 1 },
+    { id: 'lcm', n: 'Nutshells in the mud', t: 'They plug the cracks. Caves swallow no mud', use: ['cave'], once: 1 },
+    { id: 'steam', n: 'Steam separator', t: 'Thermal water pays more than double', use: ['hot'], once: 1 },
+    { id: 'cool', n: 'Mud cooler', t: 'Hot rock no longer eats your mud', hotter: 200, once: 1 }
   ],
   MUD: [
     { id: 'bent', n: 'Bentonite', t: 'Full tank. No special powers.' },
