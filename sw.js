@@ -1,7 +1,7 @@
 // Keeps the whole game on the phone so it opens offline.
 // The web build replaces __BUILD__ with the commit id, so each published version gets a fresh cache.
 const PREFIX = 'theo-thermal-', CACHE = PREFIX + '__BUILD__';
-const FILES = ['./', 'game.js', 'manifest.webmanifest', 'fonts/lilita-one.woff2', 'fonts/nunito.woff2', 'icons/icon-192.png', 'icons/icon-512.png'];
+const FILES = ['./', 'geology.js', 'game.js', 'manifest.webmanifest', 'fonts/lilita-one.woff2', 'fonts/nunito.woff2', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);
