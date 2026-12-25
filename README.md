@@ -1,7 +1,8 @@
 # Theo Thermal
 
-An arcade drilling game for phone and computer. Steer a dwarf driller through the real rock layers of
-south-west Germany and bring up heat for four snowy towns.
+An arcade drilling game for phone and computer. Steer a dwarf driller through the rock layers of 15 real
+boreholes, from a mineral spring in Stuttgart to the deepest hole on Earth, and bring up heat for the towns
+above. New sites open on a geological world map.
 
 ## Install it on your phone
 
@@ -14,20 +15,33 @@ GitHub plan the repository also has to be public.
 
 ## Drill sites
 
-| Site | Modelled on | Depth | Bottom temperature |
-| --- | --- | --- | --- |
-| Bad Cannstatt | Hofrat-Seyffer-Quelle | 477 m | 28 °C |
-| Böblingen | Borehole B2 | 675 m | 37 °C |
-| Bruchsal | Geothermal well GB2 | 2,542 m | 135 °C |
-| Bad Urach | Research borehole Urach 3 | 4,445 m | 170 °C |
+| Site | Modelled on | Depth | Bottom temperature | Stars to open |
+| --- | --- | --- | --- | --- |
+| Bad Cannstatt | Hofrat-Seyffer-Quelle | 477 m | 28 °C | 0 |
+| Böblingen | Borehole B2 | 675 m | 37 °C | 2 |
+| Bruchsal | Geothermal well GB2 | 2,542 m | 135 °C | 4 |
+| Bad Urach | Research borehole Urach 3 | 4,445 m | 170 °C | 6 |
+| Krafla | IDDP-1, Iceland | 2,100 m | 900 °C (magma) | 3 |
+| Chicxulub | IODP hole M0077A, Mexico | 1,335 m | 67 °C | 4 |
+| Larderello | Venelle-2, Italy | 2,909 m | 500 °C | 5 |
+| Lake Vostok | Hole 5G, Antarctica | 3,769 m | -3 °C | 7 |
+| Olkaria | OW-703, Kenya | 2,200 m | 330 °C | 8 |
+| San Andreas | SAFOD, California | 3,997 m | 115 °C (estimate) | 10 |
+| Habanero | Cooper Basin, Australia | 4,421 m | 245 °C | 12 |
+| KTB | Main hole, Bavaria | 9,101 m | 265 °C | 14 |
+| Songke-2 | Songliao Basin, China | 7,018 m | 241 °C | 17 |
+| Bertha Rogers | Oklahoma, USA | 9,583 m | 246 °C | 20 |
+| Kola | SG-3, Russia | 12,262 m | 180 °C | 24 |
 
 Depths are real metres, but thin layers are stretched and thick ones squeezed so that each can be played.
-The rock layers at Urach down to the Buntsandstein follow the published log. Layer boundaries at the other
-sites, and the exact order of the lowest layers at Böblingen, are rounded estimates.
+The rock layers at Urach down to the Buntsandstein follow the published log. Many layer boundaries at the
+other sites, surface temperatures, and the exact order of the lowest layers at Böblingen, are rounded
+estimates. The towns and their homes are part of the game, not of the real projects.
 
-Reach a site's target depth and warm 10 homes to open the next one. Casing points let the next hole start
-deeper. Eight drilling problems wait below: artesian water, swelling anhydrite, lost circulation in karst,
-bit balling in clay, salt washout, gas kicks, faults and (the good one) thermal water.
+Each site has three stars: reach the target, warm 10 homes, warm all 20. Stars open new sites. Casing points
+let the next hole start deeper. The drilling problems below: artesian water, swelling anhydrite, lost
+circulation in karst, bit balling in clay, salt washout, gas kicks, faults, sticky warm ice, magma, liquid
+sulfur and (the good one) thermal water. Above 180 °C the drilling mud wears out faster.
 
 Sources: [Stuttgart mineral water](https://baedertmp.stuttgart.de/fileadmin/pdf/156895.pdf),
 [geothermal energy in Stuttgart](https://bosscon.de/downloads/AfU_2005-01_Geothermie.pdf),
@@ -35,6 +49,22 @@ Sources: [Stuttgart mineral water](https://baedertmp.stuttgart.de/fileadmin/pdf/
 [Urach 3 temperatures](https://pangea.stanford.edu/ERE/pdf/IGAstandard/ISS/2003Germany/III/2_1.ten.pdf),
 [Bruchsal wells](https://geothermal-energy-journal.springeropen.com/articles/10.1186/s40517-020-00179-4),
 [borehole damage cases](https://docplayer.org/52079406-Schadensfallanalyse-von-erdwaermesondenbohrungen-in-baden-wuerttemberg.html).
+
+Sources for the world sites: Krafla: [IDDP-1, GRC](https://publications.mygeoenergynow.org/grc/1034801.pdf).
+Chicxulub: [IODP Proceedings 364](https://publications.iodp.org/proceedings/364/101/364_101.html). Larderello:
+World Geothermal Congress 2020, paper 14106. Lake Vostok: Annals of Glaciology papers on hole 5G. Olkaria:
+GRÓ Geothermal Training Programme reports. San Andreas: USGS and Williams et al. 2004. Habanero: Soma et al.,
+Stanford Geothermal Workshop 2004, and the ARENA field development plan. KTB: Erzinger, geothermal school in
+Turkey 2003. Songke-2: China Geology and related papers on well SK-2. Bertha Rogers:
+[AOGHS](https://aoghs.org/technology/anadarko-basin-depth). Kola: Gorbatsevich 2010 and Wikipedia.
+
+## World map
+
+`map/world.webp` shows geological provinces and plate boundaries, simplified and recoloured from Hasterok et
+al. 2022, *New Maps of Global Geological Provinces and Tectonic Plates*
+([data](https://doi.org/10.5281/zenodo.5093930), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Coastlines are from Natural Earth (public domain). It is a Miller projection; `place()` in `game.js` puts the
+pins on it from each site's longitude and latitude.
 
 ## Controls
 
@@ -47,7 +77,7 @@ Sources: [Stuttgart mineral water](https://baedertmp.stuttgart.de/fileadmin/pdf/
 ## Change the game
 
 Rocks, sites, finds and drilling problems are lists in `geology.js`; the game itself is `game.js`. It is plain HTML and JavaScript with no build step. Run `python3 -m http.server` in this folder and open
-http://localhost:8000. Every push to `main` publishes the new version. A new file has to be added to the
+http://localhost:8000. Every push to `main` publishes the new version. New sites go at the end of the list, because saved progress is stored by position. A new file has to be added to the
 `FILES` list in `sw.js` to work offline, and to the copy step in `.github/workflows/pages.yml`.
 
 The fonts are Lilita One and Nunito; their licenses are in `fonts/`.

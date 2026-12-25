@@ -3,7 +3,11 @@
    A layer has r = rock (see ROCK), d = real depth of its top in metres, p = where it starts in the game
    (thin layers are stretched and thick ones squeezed so that each can be played), n = name, s = one line.
    Real end depths and temperatures: Hofrat-Seyffer-Quelle (Stuttgart), Boeblingen B2, Bruchsal GB2, Urach 3.
-   The Urach Mesozoic follows the published borehole log. Boundaries at the other sites are rounded estimates. */
+   The Urach Mesozoic follows the published borehole log. Boundaries at the other sites are rounded, many are estimates.
+   More about sources and what is estimated: README.md. New sites go at the end, saves store the position.
+
+   at = [longitude, latitude], pin = label offset on the map in pixels, need = stars to unlock, lv = difficulty,
+   land = scenery, tp = temperature points [depth, degrees C] where a straight line would be wrong, fin = bottom message. */
 const GEO = {
   // c, k, h = main, dark and light colour. v = drilling speed. b = what blocks the way. o = what can turn up.
   ROCK: {
@@ -20,13 +24,31 @@ const GEO = {
     bunt:   { c: '#a63a24', k: '#842a14', h: '#d06a45', v: .93, b: 'quartz', o: ['scatter', 'pillars', 'water', 'snake', 'fault'] },
     rotl:   { c: '#7d2f2b', k: '#5e1f1f', h: '#b06050', v: .93, b: 'clast', o: ['scatter', 'pillars', 'fault', 'snake', 'zig'] },
     gneis:  { c: '#56485f', k: '#3b2f45', h: '#8d7c95', v: .9, b: 'gneiss', o: ['scatter', 'pillars', 'fault', 'fault', 'hot', 'snake'] },
-    tert:   { c: '#7d8a78', k: '#63705f', h: '#a5b09c', v: 1.08, b: 'septaria', o: ['clay', 'clay', 'fault', 'gas', 'gas', 'snake', 'scatter', 'zig'] },
+    tert:   { c: '#7d8a78', k: '#63705f', h: '#a5b09c', v: 1.08, b: 'septaria', ch4: 1, o: ['clay', 'clay', 'fault', 'gas', 'gas', 'snake', 'scatter', 'zig'] },
     dogg:   { c: '#6b5f58', k: '#524841', h: '#95877b', v: 1.05, b: 'bed', o: ['clay', 'clay', 'snake', 'gate', 'zig'] },
-    lias:   { c: '#4d5560', k: '#383f4a', h: '#78828f', v: 1.05, b: 'bed', o: ['clay', 'gas', 'snake', 'scatter', 'gate'] }
+    lias:   { c: '#4d5560', k: '#383f4a', h: '#78828f', v: 1.05, b: 'bed', ch4: 1, o: ['clay', 'gas', 'snake', 'scatter', 'gate'] },
+    // rocks of the world. tx = texture to draw
+    ice:    { c: '#a9d8ec', k: '#86c0da', h: '#e2f5fc', v: 1.15, b: 'icechip', tx: 'ice', o: ['snake', 'zig', 'pillars', 'gate', 'scatter'] },
+    wice:   { c: '#8cc4dd', k: '#6aa9c6', h: '#cdeaf5', v: 1.05, b: 'icechip', tx: 'ice', o: ['wice', 'wice', 'snake', 'pillars', 'gate'] },
+    lava:   { c: '#4c4f57', k: '#33363d', h: '#747882', v: .95, b: 'basalt', tx: 'lava', o: ['cave', 'water', 'snake', 'gate', 'scatter', 'fault'] },
+    hyal:   { c: '#6d6a4c', k: '#514f38', h: '#97936c', v: 1.02, b: 'basalt', tx: 'rotl', o: ['water', 'water', 'snake', 'scatter', 'hot'] },
+    dol:    { c: '#40474d', k: '#2a3035', h: '#6a747b', v: .92, b: 'basalt', tx: 'lava', o: ['hot', 'cave', 'water', 'pillars', 'gate', 'magma'] },
+    contact:{ c: '#5b3a36', k: '#3d2422', h: '#93605a', v: .9, b: 'basalt', tx: 'gran', o: ['magma', 'magma', 'water', 'snake', 'hot'] },
+    pyro:   { c: '#b8ab98', k: '#978a78', h: '#ddd2c2', v: 1.08, b: 'basalt', tx: 'grav', o: ['snake', 'scatter', 'cave', 'zig'] },
+    trach:  { c: '#8a8f86', k: '#6c7169', h: '#b4b9af', v: .96, b: 'gneiss', tx: 'bunt', o: ['hot', 'hot', 'fault', 'water', 'gate', 'snake'] },
+    suev:   { c: '#7f8a72', k: '#5f6a55', h: '#b7c0a6', v: 1, b: 'clast', tx: 'suev', o: ['scatter', 'water', 'pillars', 'snake', 'zig'] },
+    melt:   { c: '#3f4a44', k: '#2a332f', h: '#6b7a70', v: .92, b: 'clast', tx: 'suev', o: ['gate', 'pillars', 'snake'] },
+    gran:   { c: '#c08f84', k: '#9b6d64', h: '#e6c4ba', v: .88, b: 'gneiss', tx: 'gran', o: ['fault', 'gate', 'pillars', 'scatter', 'hot', 'snake'] },
+    phyl:   { c: '#66707c', k: '#4b545f', h: '#98a4b1', v: .97, b: 'bed', tx: 'gneis', o: ['cave', 'gas', 'fault', 'snake', 'gate', 'hot'] },
+    flysch: { c: '#8b8468', k: '#6c664f', h: '#b7b090', v: 1.03, b: 'bed', tx: 'letten', o: ['clay', 'snake', 'gate', 'fault', 'zig'] },
+    green:  { c: '#4f6d5c', k: '#38503f', h: '#7f9f8b', v: .92, b: 'gneiss', tx: 'pillow', ch4: 1, o: ['gate', 'fault', 'water', 'scatter', 'snake', 'pillars'] },
+    coal:   { c: '#5a5650', k: '#24221f', h: '#8a847a', v: 1.05, b: 'bed', tx: 'coal', ch4: 1, o: ['gas', 'gas', 'clay', 'snake', 'gate', 'zig'] },
+    red:    { c: '#a8543a', k: '#83402b', h: '#cf8463', v: 1.02, b: 'bed', tx: 'bunt', o: ['snake', 'salt', 'clay', 'scatter', 'gate'] },
+    deep:   { c: '#8d8f94', k: '#6d7076', h: '#bdbfc4', v: .92, b: 'bed', tx: 'omk', ch4: 1, o: ['gas', 'gas', 'cave', 'gate', 'pillars', 'snake'] }
   },
   // cas = casing points and end = target, both in game metres; bot = real target depth; t = [surface, bottom] in degrees C
   SITES: [
-    { n: 'Bad Cannstatt', sub: 'Stuttgart, mineral springs', end: 420, bot: 477, t: [10, 28], mul: 1, cas: [95, 305],
+    { n: 'Bad Cannstatt', at: [9.22, 48.81], pin: [-104, -25], need: 0, lv: 0, land: 'vine', town: 'Bad Cannstatt', sub: 'Stuttgart, mineral springs', end: 420, bot: 477, t: [10, 28], mul: 1, cas: [95, 305],
       about: 'Mineral water under pressure, karst and natural CO₂. Modelled on the Hofrat Seyffer spring: 477 m deep, about 28 °C at the bottom.',
       l: [
         { r: 'grav', d: 0, p: 0, n: 'Neckar gravel', s: 'River cobbles and spring limestone' },
@@ -38,7 +60,7 @@ const GEO = {
         { r: 'bunt', d: 245, p: 305, n: 'Buntsandstein', s: 'Desert river sandstone with quartz pebbles' },
         { r: 'rotl', d: 440, p: 375, n: 'Rotliegend', s: 'Red rubble from a vanished mountain range' },
         { r: 'gneis', d: 470, p: 400, n: 'Crystalline basement', s: 'The old crust. Nearly there!' } ] },
-    { n: 'Böblingen', sub: 'Gipskeuper country', end: 480, bot: 675, t: [9, 37], mul: 1.15, cas: [195, 365],
+    { n: 'Böblingen', at: [9.01, 48.68], pin: [-120, 24], need: 2, lv: 1, land: 'lakes', sub: 'Gipskeuper country', end: 480, bot: 675, t: [9, 37], mul: 1.15, cas: [195, 365],
       about: 'A thick Gipskeuper with real anhydrite. Leaking heat probes here lifted houses by up to about half a metre. The B2 borehole found basement at 675 m and 37 °C.',
       l: [
         { r: 'loess', d: 0, p: 0, n: 'Loess loam', s: 'Ice Age dust. The mole lives here' },
@@ -51,7 +73,7 @@ const GEO = {
         { r: 'bunt', d: 330, p: 365, n: 'Buntsandstein', s: 'Desert river sandstone with quartz pebbles' },
         { r: 'rotl', d: 590, p: 435, n: 'Rotliegend', s: 'Red rubble from a vanished mountain range' },
         { r: 'gneis', d: 668, p: 462, n: 'Crystalline basement', s: 'The old crust. Nearly there!' } ] },
-    { n: 'Bruchsal', sub: 'Upper Rhine Graben', end: 560, bot: 2542, t: [11, 135], mul: 1.4, cas: [250, 385],
+    { n: 'Bruchsal', at: [8.6, 49.12], pin: [-84, -74], need: 4, lv: 2, land: 'palace', sub: 'Upper Rhine Graben', end: 560, bot: 2542, t: [11, 135], mul: 1.4, cas: [250, 385],
       about: 'The crust is torn open here and the heat is close. Faults, gas and salty water at 135 °C. Modelled on the Bruchsal geothermal plant, 2,542 m deep.',
       l: [
         { r: 'grav', d: 0, p: 0, n: 'Rhine gravel', s: 'Alpine cobbles, delivered by the river' },
@@ -61,7 +83,7 @@ const GEO = {
         { r: 'omk', d: 2030, p: 335, n: 'Muschelkalk', s: 'Fractured limestone. Watch your mud' },
         { r: 'bunt', d: 2150, p: 385, n: 'Buntsandstein', s: 'Hot water in the cracks. This is why we came', x: ['hot', 'hot', 'fault'] },
         { r: 'rotl', d: 2440, p: 490, n: 'Upper Permian', s: 'Broken red rubble with the hottest water', x: ['hot', 'hot'] } ] },
-    { n: 'Bad Urach', sub: 'Swabian Alb', end: 640, bot: 4445, t: [9, 170], mul: 1.7, cas: [140, 330, 450], dragon: 1,
+    { n: 'Bad Urach', at: [9.38, 48.5], pin: [-96, 73], need: 6, lv: 3, land: 'alb', sub: 'Swabian Alb', end: 640, bot: 4445, t: [9, 170], mul: 1.7, cas: [140, 330, 450], dragon: 1,
       about: 'Unusually hot ground beside an extinct volcano field. The Urach 3 research borehole reached 4,445 m and 170 °C. Nobody has explained all of the heat.',
       l: [
         { r: 'grav', d: 0, p: 0, n: 'Valley gravel', s: 'Limestone rubble from the Alb cliffs' },
@@ -74,7 +96,102 @@ const GEO = {
         { r: 'umk', d: 800, p: 305, n: 'Lower Muschelkalk', s: 'Wavy limestone from a stormy sea floor' },
         { r: 'bunt', d: 841, p: 330, n: 'Buntsandstein', s: 'Only about 50 m thick here' },
         { r: 'rotl', d: 896, p: 365, n: 'Permian and Carboniferous', s: 'A hidden basin, 700 m of red rubble' },
-        { r: 'gneis', d: 1602, p: 450, n: 'Gneiss', s: 'Hot, hard and folded. It smells of smoke' } ] }
+        { r: 'gneis', d: 1602, p: 450, n: 'Gneiss', s: 'Hot, hard and folded. It smells of smoke' } ] },
+    { n: 'Krafla', sub: 'Iceland, IDDP-1', at: [-16.76, 65.72], pin: [-92, -12], need: 3, lv: 2, land: 'volcano', end: 500, bot: 2100, t: [4, 900], tp: [[0, 4], [1400, 200], [2000, 340], [2075, 500], [2100, 900]], mul: 1.3, cas: [170, 330], fin: 'You drilled into magma. Nobody planned that.', bottom: 'magma',
+      about: 'In 2009 the IDDP-1 well ran straight into 900 °C magma at about 2,100 m. Later it made steam at 450 °C, the hottest geothermal well of its time.',
+      l: [
+        { r: 'lava', d: 0, p: 0, n: 'Basalt lava', s: 'Young, cracked and full of holes' },
+        { r: 'hyal', d: 500, p: 110, n: 'Hyaloclastite', s: 'Lava that erupted under a glacier and shattered' },
+        { r: 'lava', d: 900, p: 170, n: 'Older lavas', s: 'Hot water runs along the cracks' },
+        { r: 'dol', d: 1362, p: 270, n: 'Intrusions', s: 'Magma that got stuck. Expect losses' },
+        { r: 'contact', d: 2000, p: 420, n: 'Baked rock', s: '500 °C. Something very hot is close' } ] },
+    { n: 'Chicxulub', town: 'Progreso', sub: 'Mexico, hole M0077A', at: [-89.95, 21.45], pin: [-30, 46], need: 4, lv: 2, land: 'sea', hot: 1, end: 480, bot: 1335, t: [26, 67], mul: 1.35, cas: [150, 270], fin: 'Shocked granite from the crater ring. Sorry, dinosaurs.',
+      about: 'The crater of the asteroid that ended the age of dinosaurs, 66 million years ago. In 2016 scientists drilled from a platform at sea into its inner ring.',
+      l: [
+        { r: 'omk', d: 0, p: 0, c: '#d8cfae', k: '#b7ad8b', h: '#f2ecd4', n: 'Young limestone', s: 'Yucatán karst. The mud ran away here in real life too' },
+        { r: 'umk', d: 506, p: 150, c: '#a9ac98', k: '#878b78', h: '#cfd2c0', n: 'Marl and limestone', s: 'The sea after the impact. Life comes back' },
+        { r: 'suev', d: 617, p: 210, n: 'Suevite', s: 'Smashed rock and glass, washed in by the returning sea' },
+        { r: 'melt', d: 722, p: 270, n: 'Impact melt', s: 'Rock that was liquid for a short, bad time' },
+        { r: 'gran', d: 747, p: 310, n: 'Shocked granite', s: 'Lifted from kilometres down within minutes', x: ['cave'] } ] },
+    { n: 'Larderello', sub: 'Tuscany, Venelle-2', at: [10.87, 43.24], pin: [-10, 72], need: 5, lv: 3, land: 'tuscany', end: 520, bot: 2909, t: [14, 500], tp: [[0, 14], [2200, 350], [2909, 500]], mul: 1.45, cas: [190, 330], fin: 'More than 500 °C. The thermometer gave up.',
+      about: 'The birthplace of geothermal power: steam lit five light bulbs here in 1904. The Venelle-2 well was deepened to 2,909 m in 2017 and passed 500 °C.',
+      l: [
+        { r: 'flysch', d: 0, p: 0, n: 'Flysch', s: 'Shale and sandstone. The lid on the steam' },
+        { r: 'mmk', d: 400, p: 100, c: '#cdb9ae', k: '#a99388', h: '#eee2da', n: 'Triassic evaporites', s: 'Anhydrite and dolomite with holes', x: ['cave'] },
+        { r: 'phyl', d: 1000, p: 190, n: 'Phyllite', s: 'Silky old slate. The steam sits in its cracks' },
+        { r: 'phyl', d: 2200, p: 330, c: '#574f5c', k: '#3e3743', h: '#8a7f91', n: 'Deep phyllite', s: 'Over 350 °C. The old well ended here', x: ['hot'] },
+        { r: 'contact', d: 2700, p: 430, n: 'The K horizon', s: 'A mysterious echo seen from the surface' } ] },
+    { n: 'Lake Vostok', town: 'Vostok Station', sub: 'Antarctica, hole 5G', at: [106.84, -78.46], pin: [-10, -52], need: 7, lv: 3, land: 'antarctic', end: 560, bot: 3769, t: [-55, -3], tp: [[0, -55], [2700, -24], [3600, -5], [3769, -3]], mul: 1.55, cas: [180, 390], fin: 'A lake no one had touched for millions of years.', bottom: 'lake',
+      about: 'No rock at all, only ice. The hole reached a lake under 3,769 m of ice in 2012. The ice holds a climate record of 420,000 years.',
+      l: [
+        { r: 'ice', d: 0, p: 0, c: '#dceef6', k: '#bcd9e6', h: '#ffffff', n: 'Firn', s: 'Snow that is slowly squeezed into ice' },
+        { r: 'ice', d: 100, p: 40, n: 'Glacier ice', s: 'Every bubble is a sample of old air' },
+        { r: 'ice', d: 1900, p: 180, c: '#93c9e2', n: 'Old ice', s: 'Four ice ages, one after another' },
+        { r: 'wice', d: 3000, p: 290, n: 'Warm ice', s: 'Only a few degrees below zero. It sticks to the drill' },
+        { r: 'wice', d: 3310, p: 390, c: '#7fb4cc', n: 'Folded ice', s: 'More than a million years old and all mixed up' },
+        { r: 'ice', d: 3539, p: 470, c: '#7cc3e6', k: '#58a8d0', n: 'Lake ice', s: 'Frozen lake water. Slowly now', x: ['water', 'water'] } ] },
+    { n: 'Olkaria', sub: 'Kenya, well OW-703', at: [36.3, -0.89], pin: [58, 30], need: 8, lv: 3, land: 'savanna', hot: 1, end: 540, bot: 2200, t: [20, 330], tp: [[0, 20], [1200, 300], [2200, 330]], mul: 1.7, cas: [210, 350], fin: '330 °C. Lights on in Nairobi!',
+      about: 'Africa is tearing apart along the Rift Valley, and the heat comes up. Olkaria is one of the largest geothermal fields on Earth. Here zebras graze next to steam pipes.',
+      l: [
+        { r: 'pyro', d: 0, p: 0, n: 'Ash and rhyolite', s: 'Fresh from the neighbouring volcanoes' },
+        { r: 'trach', d: 400, p: 110, c: '#a59c8a', k: '#857c6b', h: '#cbc3b2', n: 'Tuff and trachyte', s: 'Volcanic ash turned to stone' },
+        { r: 'lava', d: 714, p: 210, n: 'Olkaria basalt', s: 'The cap that keeps the steam in' },
+        { r: 'trach', d: 1158, p: 300, n: 'Plateau trachyte', s: 'The reservoir. Catch the steam!', x: ['hot'] },
+        { r: 'trach', d: 1900, p: 460, c: '#6f6a72', k: '#524d55', h: '#9d97a1', n: 'Deep trachyte', s: 'Veins of old magma run through here', x: ['magma'] } ] },
+    { n: 'San Andreas', town: 'Parkfield', sub: 'California, SAFOD', at: [-120.55, 35.97], pin: [-40, 44], need: 10, lv: 4, land: 'gold', hot: 1, end: 580, bot: 3997, t: [18, 115], tp: [[0, 18], [2160, 93], [3997, 115]], mul: 1.85, cas: [130, 330], fin: 'Through the San Andreas Fault and still in one piece!',
+      about: 'SAFOD drilled right through the San Andreas Fault near Parkfield, where the plates creep past each other and small earthquakes never stop.',
+      l: [
+        { r: 'flysch', d: 0, p: 0, c: '#c9ab72', k: '#a58955', h: '#e6cf9f', n: 'Young sediments', s: 'Sand and gravel from the hills' },
+        { r: 'gran', d: 770, p: 130, n: 'Salinian granite', s: 'It travelled here from the south, along the fault' },
+        { r: 'bunt', d: 1920, p: 250, c: '#b5835c', k: '#906342', h: '#dcb18b', n: 'Arkose', s: 'Sandstone made of old granite. First faults ahead', x: ['fault'] },
+        { r: 'tert', d: 2550, p: 330, n: 'Clay zone', s: 'Slippery and sticky at once' },
+        { r: 'lias', d: 3150, p: 410, x: ['fault', 'fault'], n: 'Great Valley shale', s: 'You can feel the ground humming' },
+        { r: 'green', d: 3300, p: 460, o: ['fault', 'fault', 'fault', 'gas', 'clay'], n: 'San Andreas Fault', s: 'It is moving. Hold on tight!' },
+        { r: 'lias', d: 3353, p: 520, n: 'North American plate', s: 'Welcome to the other side' } ] },
+    { n: 'Habanero', town: 'Innamincka', sub: 'Australia, Cooper Basin', at: [140.75, -27.82], pin: [-48, 46], need: 12, lv: 4, land: 'outback', hot: 1, end: 600, bot: 4421, t: [25, 245], mul: 2, cas: [200, 380], fin: 'Hot granite, 245 °C. As spicy as the name.',
+      about: 'All wells here were named after chillies. The granite is hot because it is slightly radioactive and lies under a thick blanket of sediment. Water in it stood under huge pressure.',
+      l: [
+        { r: 'loess', d: 0, p: 0, c: '#c9683a', k: '#a8502a', h: '#e89a6b', n: 'Outback sand', s: 'Red dust, everywhere' },
+        { r: 'dogg', d: 100, p: 30, n: 'Eromanga shale', s: 'An inland sea with plesiosaurs' },
+        { r: 'bunt', d: 1500, p: 130, c: '#c29a66', k: '#9d7a4c', h: '#e3c597', n: 'Artesian sandstone', s: 'The Great Artesian Basin. Water under pressure', x: ['water', 'water', 'water'] },
+        { r: 'coal', d: 2300, p: 200, n: 'Cooper Basin coal', s: 'The blanket that keeps the granite hot. And gas' },
+        { r: 'gran', d: 3670, p: 380, n: 'Big Lake granite', s: 'Radioactive heat. Fluid under high pressure', x: ['water', 'water', 'hot', 'hot'] } ] },
+    { n: 'KTB', town: 'Windischeschenbach', sub: 'Bavaria, main hole', at: [12.12, 49.82], pin: [46, -64], need: 14, lv: 5, land: 'forest', end: 660, bot: 9101, t: [9, 265], mul: 2.2, cas: [150, 300, 480], fin: '9,101 m. The rock down here starts to flow.',
+      about: 'Germany’s deepest hole. It was meant to go to 10 km, but at 265 °C the rock began to creep and the project had to stop. The rig still stands and can be visited.',
+      l: [
+        { r: 'gneis', d: 0, p: 0, n: 'Paragneiss', s: 'Once sea mud, then squeezed and folded' },
+        { r: 'green', d: 1200, p: 80, n: 'Metabasite', s: 'Old ocean floor', x: ['gas'] },
+        { r: 'gneis', d: 2000, p: 150, n: 'Steep gneiss', s: 'Tilted layers push the bit off course', x: ['fault'] },
+        { r: 'phyl', d: 3240, p: 230, c: '#4a4650', k: '#322e38', h: '#7d7785', n: 'Fault zone SE2', s: 'Graphite and crushed rock', o: ['fault', 'fault', 'gas', 'water', 'scatter'] },
+        { r: 'green', d: 4000, p: 300, n: 'Amphibolite', s: 'Hard, dark and salty water in the cracks', x: ['water'] },
+        { r: 'phyl', d: 6850, p: 480, c: '#4a4650', k: '#322e38', h: '#7d7785', n: 'Franconian Lineament', s: 'The big fault, now 7 km down', o: ['fault', 'fault', 'fault', 'water', 'gas'] },
+        { r: 'gneis', d: 7300, p: 540, n: 'Deep gneiss', s: 'Hot enough to creep' } ] },
+    { n: 'Songke-2', town: 'Anda', sub: 'China, Songliao Basin', at: [125.3, 46.4], pin: [-30, -48], need: 17, lv: 5, land: 'plain', end: 680, bot: 7018, t: [6, 241], mul: 2.4, cas: [180, 330, 520], fin: '7,018 m through the whole age of dinosaurs.',
+      about: 'Four years of drilling through a giant Cretaceous lake. When it was finished in 2018 it was the deepest scientific land borehole in Asia. Deep down the gas held up to 27% hydrogen.',
+      l: [
+        { r: 'loess', d: 0, p: 0, n: 'Plain sediments', s: 'Black earth and river sand' },
+        { r: 'lias', d: 200, p: 30, n: 'Lake shale', s: 'A huge lake, full of life. Oil comes from here' },
+        { r: 'red', d: 1470, p: 180, o: ['snake', 'clay', 'gate', 'scatter'], n: 'Quantou red beds', s: 'Rivers and mud flats' },
+        { r: 'bunt', d: 2600, p: 260, c: '#94735c', k: '#745742', h: '#c0a088', n: 'Denglouku', s: 'Sandstone with hydrogen. No sparks!', gl: 'H₂', ch4: 1, x: ['gas', 'gas', 'gas'] },
+        { r: 'coal', d: 3350, p: 330, n: 'Shahezi coal beds', s: 'Two and a half kilometres of swamp and lake' },
+        { r: 'hyal', d: 5960, p: 520, c: '#5d5560', k: '#433c46', h: '#8c8290', n: 'Volcanic basement', s: 'Old tuff and andesite, 200 °C and more', gl: 'H₂', ch4: 1, x: ['gas', 'gas'] } ] },
+    { n: 'Bertha Rogers', town: 'Burns Flat', sub: 'Oklahoma, USA', at: [-99.19, 35.31], pin: [34, -50], need: 20, lv: 6, land: 'gold', hot: 1, end: 700, bot: 9583, t: [16, 246], mul: 2.7, cas: [190, 370, 550], fin: '9,583 m, and the drill is stuck in liquid sulfur.',
+      about: 'The deepest hole in the world in 1974, drilled in search of gas. It ended when the bit hit liquid sulfur, which set around the pipe like concrete.',
+      l: [
+        { r: 'red', d: 0, p: 0, n: 'Permian red beds', s: 'Dry land, salt lakes and red dust' },
+        { r: 'bunt', d: 3400, p: 190, c: '#b98a78', k: '#946a5a', h: '#dfb9a9', n: 'Granite Wash', s: 'Rubble of vanished mountains, full of gas', ch4: 1, x: ['gas', 'gas'] },
+        { r: 'lias', d: 4000, p: 270, n: 'Pennsylvanian shale', s: 'Enormous pressure. Watch the bubbles' },
+        { r: 'deep', d: 6500, p: 450, c: '#77705f', k: '#5a5446', h: '#a69e8a', n: 'Old shale and limestone', s: 'Nobody has drilled this deep before' },
+        { r: 'deep', d: 8300, p: 590, n: 'Arbuckle carbonates', s: 'Yellow means liquid sulfur!', x: ['sulf', 'sulf', 'sulf'] } ] },
+    { n: 'Kola', town: 'Zapolyarny', sub: 'Russia, SG-3', at: [30.61, 69.4], pin: [56, 4], need: 24, lv: 7, land: 'taiga', end: 780, bot: 12262, t: [1, 180], mul: 3, cas: [170, 370, 560], fin: '12,262 m. Deepest of them all, under a lid the size of a plate.',
+      about: 'The deepest hole ever drilled into the Earth, 12,262 m after almost 20 years. It found water and tiny fossils where nobody expected them, and mud that bubbled with hydrogen.',
+      l: [
+        { r: 'green', d: 0, p: 0, n: 'Matert volcanics', s: 'Lava from two billion years ago' },
+        { r: 'phyl', d: 1060, p: 80, o: ['snake', 'gate', 'fault', 'scatter', 'water'], n: 'Zhdanov slates', s: 'Old sea mud with copper and nickel' },
+        { r: 'green', d: 2805, p: 170, n: 'Zapolyarny volcanics', s: 'More lava, squeezed green', gl: 'H₂', x: ['gas', 'gas'] },
+        { r: 'phyl', d: 4430, p: 290, o: ['fault', 'fault', 'water', 'water', 'scatter'], n: 'Luchlompolo fault', s: 'Crushed rock and water, 4.5 km down' },
+        { r: 'green', d: 4700, p: 370, c: '#5c6f55', n: 'Deep Pechenga rocks', s: 'Fossil plankton at 6 km. Really' },
+        { r: 'gneis', d: 6842, p: 560, n: 'Archean gneiss', s: 'Almost three billion years old', gl: 'H₂', ch4: 1, x: ['gas', 'water'] } ] }
   ],
   FIND: [ // in = rocks it turns up in
     { id: 'mam', in: ['grav', 'loess'], w: 'river gravel and loess', n: 'Mammoth tooth', t: 'Ice Age river gravels around Stuttgart really do hold these.' },
@@ -92,6 +209,14 @@ const GEO = {
     { id: 'chi', in: ['bunt'], w: 'Buntsandstein', n: 'Chirotherium track', t: 'A “hand beast” footprint. The thumb is really the outer toe.' },
     { id: 'aga', in: ['rotl'], w: 'Rotliegend', n: 'Agate', t: 'Silica filled gas bubbles in Permian lava, band by band.' },
     { id: 'gar', in: ['gneis'], w: 'basement', n: 'Garnet', t: 'Grew deep in the crust, under high pressure and heat.' },
+    { id: 'obs', in: ['pyro', 'trach', 'hyal'], w: 'volcanic rock of Iceland and Kenya', n: 'Obsidian', t: 'Volcanic glass. The IDDP-1 drill brought up glass from magma that had just frozen.' },
+    { id: 'shq', in: ['suev', 'melt'], w: 'Chicxulub', n: 'Shocked quartz', t: 'Only an impact or a nuclear blast makes these fine parallel lines.' },
+    { id: 'bub', in: ['ice', 'wice'], w: 'Antarctic ice', n: 'Ice Age air', t: 'Tiny bubbles in the ice still hold the air of the last ice ages.' },
+    { id: 'gra', in: ['phyl'], w: 'phyllite and fault zones', n: 'Graphite', t: 'At the KTB it lines old faults. It made them slippery.' },
+    { id: 'fer', in: ['coal'], w: 'coal beds', n: 'Fern in coal', t: 'Pressed swamp plants. Coal is a forest that never rotted.' },
+    { id: 'ser', in: ['green'], site: 9, w: 'San Andreas Fault', n: 'Serpentine', t: 'Slippery green rock in the San Andreas Fault. It may help the plates to creep.' },
+    { id: 'mic', in: ['green'], site: 14, w: 'Kola, 6 km down', n: 'Micro plankton', t: 'Microscopic fossils found about 6 km deep in the Kola hole.' },
+    { id: 'sul', in: ['deep'], w: 'the bottom of Oklahoma', n: 'Sulfur crystal', t: 'Melts at about 115 °C. Down there it was liquid.' },
     { id: 'dra', in: [], w: 'very, very deep under Bad Urach', n: 'Dragon scale', t: 'Explains the Urach heat anomaly. Peer review pending.' }
   ],
   HAZ: [ // drilling problems. tip = what Theo shouts the first times
@@ -102,7 +227,10 @@ const GEO = {
     { id: 'salt', n: 'Salt washout', tip: 'Rock salt! Without brine the hole washes out and the bit wanders.', t: 'Fresh mud dissolves rock salt and the hole gets far too wide. Drillers switch to mud that is already full of salt.' },
     { id: 'gas', n: 'Gas kick', tip: 'Bubbles! Gas ahead. Do NOT hammer it. Heavy mud holds it down.', t: 'Gas pushes the mud out of the hole, which lets in even more gas. In Cannstatt it is CO₂ from deep in the crust. In graben marl and black shale it can burn.' },
     { id: 'fault', n: 'Fault zone', tip: 'A fault! Broken rock pushes the bit sideways. Steer against it!', t: 'The rock was torn and shifted here. At Bruchsal single steps measure 20 to 350 m. Bad for a straight hole, good for hot water.' },
-    { id: 'hot', n: 'Thermal water', tip: 'Orange is hot water in cracks. That one we want!', t: 'What geothermal drillers hope for. At Bruchsal it is 135 °C at 2,542 m and carries about 130 g of salt per litre.' }
+    { id: 'hot', n: 'Thermal water', tip: 'Orange is hot water in cracks. That one we want!', t: 'What geothermal drillers hope for. At Bruchsal it is 135 °C at 2,542 m and carries about 130 g of salt per litre.' },
+    { id: 'wice', n: 'Warm ice', tip: 'Warm ice! It freezes onto the drill. Wiggle to shake it off!', t: 'Near its melting point, ice chips melt and freeze again on the cutters and block the drill. At Vostok this began below about 3,000 m.' },
+    { id: 'magma', n: 'Magma', tip: 'MAGMA! Go around, or get wet first and it turns to glass!', t: 'IDDP-1 in Iceland hit it by surprise. Cold water in the hole froze the magma to glass.' },
+    { id: 'sulf', n: 'Liquid sulfur', tip: 'Yellow is liquid sulfur. It sets around the pipe like concrete!', t: 'This ended the Bertha Rogers well: the sulfur went solid around the drill string and the pipe twisted off.' }
   ],
   MUD: [
     { id: 'bent', n: 'Bentonite', t: 'Full tank. No special powers.' },
