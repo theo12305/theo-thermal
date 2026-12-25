@@ -122,7 +122,7 @@ const GEO = {
         { r: 'phyl', d: 2200, p: 330, c: '#574f5c', k: '#3e3743', h: '#8a7f91', n: 'Deep phyllite', s: 'Over 350 °C. The old well ended here', x: ['hot'] },
         { r: 'contact', d: 2700, p: 430, n: 'The K horizon', s: 'A mysterious echo seen from the surface' } ] },
     { n: 'Lake Vostok', build: [
-      { n: 'Station sauna', t: 'One more heart for holes here', c: 260, deep: 500 }, { n: 'Ice core lab', t: '25 coins after every hole, anywhere', c: 340, deep: 1500 },
+      { n: 'Station sauna', t: 'One more heart for holes here', c: 260, deep: 500 }, { n: 'Ice core lab', t: 'Every hole anywhere earns 3% more coins', c: 340, deep: 1500 },
       { n: 'Insulated hall', t: 'Homes need 15% less heat', c: 560, deep: 2500 }, { n: 'Wind turbine', t: 'Hammer fills 30% faster here', c: 800, deep: 3500 } ], fact: 'The coldest place ever measured on the ground: −89.2 °C in July 1983. About 15 people stay for the winter.', town: 'Vostok Station', sub: 'Antarctica, hole 5G', at: [106.84, -78.46], pin: [-10, -52], need: 7, lv: 3, land: 'antarctic', end: 560, bot: 3769, t: [-55, -3], tp: [[0, -55], [2700, -24], [3600, -5], [3769, -3]], mul: 1.55, cas: [180, 390], fin: 'A lake no one had touched for millions of years.', bottom: 'lake',
       about: 'No rock at all, only ice. The hole reached a lake under 3,769 m of ice in 2012. The ice holds a climate record of 420,000 years.',
       l: [
@@ -241,7 +241,7 @@ const GEO = {
         { r: 'trach', d: 1500, p: 390, c: '#8d7a86', k: '#6b5a65', h: '#bba9b5', n: 'Older eruptions', s: 'This was not its first time', x: ['fault', 'water', 'hot'] },
         { r: 'gran', d: 2600, p: 530, n: 'Hot granite', s: 'Old magma that has almost cooled down', x: ['magma', 'hot'] },
         { r: 'contact', d: 3400, p: 680, c: '#6b2f28', k: '#471c18', h: '#b3614e', n: 'Bubbly cap', s: 'Melt and hot gas. Now very gently', o: ['magma', 'magma', 'gas', 'water', 'gate'] } ] },
-    { n: 'Mount Everest', inv: 1, fact: 'Namche Bazaar is the market town of the Sherpa, at about 3,440 m. The rig stands a little higher.', town: 'Namche Bazaar', sub: 'Nepal, invented hole', at: [86.92, 27.99], pin: [-20, -52], need: 42, lv: 9, land: 'himal', end: 830, bot: 16000, t: [-20, 400], tp: [[0, -20], [3000, 10], [16000, 400]], mul: 4.2, cas: [200, 410, 620], fin: 'India dives under Asia, right here. The deepest hole of all, invented.',
+    { n: 'Mount Everest', inv: 1, fact: 'Namche Bazaar is the market town of the Sherpa, at about 3,440 m. The rig stands a little higher.', town: 'Namche Bazaar', sub: 'Nepal, invented hole', at: [86.92, 27.99], pin: [-20, -52], need: 40, lv: 9, land: 'himal', end: 830, bot: 16000, t: [-20, 400], tp: [[0, -20], [3000, 10], [16000, 400]], mul: 4.2, cas: [200, 410, 620], fin: 'India dives under Asia, right here. The deepest hole of all, invented.',
       about: 'You start on the summit, 8,849 m above the sea, and the first rock is sea floor. It holds pieces of trilobites and sea lilies. Far below, India pushes itself under Asia.',
       l: [
         { r: 'ice', d: 0, p: 0, c: '#e4f1f8', k: '#bcd4e2', h: '#ffffff', n: 'Summit snow', s: 'A few metres. Mind the flags' },
@@ -300,7 +300,7 @@ const GEO = {
   // town buildings. min = how hot the hole must be, as in real geothermal use. c = price. Saves store them by position.
   BUILD: [
     { n: 'Thermal bath', t: 'One more heart for holes here', c: 260, min: 25 },
-    { n: 'Greenhouse', t: '25 coins after every hole, anywhere', c: 340, min: 40 },
+    { n: 'Greenhouse', t: 'Every hole anywhere earns 3% more coins', c: 340, min: 40 },
     { n: 'Heating plant', t: 'Homes need 15% less heat', c: 560, min: 70 },
     { n: 'Power plant', t: 'Hammer fills 30% faster here', c: 800, min: 120 }
   ],
@@ -324,13 +324,13 @@ const GEO = {
   ],
   // bonuses at casing points, for one hole. use = only offered if one of these can still turn up, once = not twice
   BOON: [
-    { id: 'dia', n: 'Diamond bit', t: 'Wears out much slower', once: 1 },
+    { id: 'dia', n: 'Diamond bit', t: 'Drills 6% faster and wears out much slower', once: 1 },
     { id: 'tank', n: 'Extra mud pump', t: '+12 seconds of mud, and a bigger tank' },
-    { id: 'heart', n: 'Spare parts', t: 'Repairs 1 heart and adds 1 more' },
+    { id: 'heart', n: 'Spare parts', t: 'Repairs 2 hearts' },
     { id: 'mag', n: 'Strong magnet', t: 'Pulls embers from much further away' },
     { id: 'charge', n: 'Air compressor', t: 'Hammer is full now and fills faster', once: 1 },
     { id: 'rich', n: 'Insulated pipe', t: 'Embers are worth 50% more', once: 1 },
-    { id: 'stab', n: 'Stabiliser', t: 'Keeps the hole straight, even in faults and salt', once: 1 },
+    { id: 'stab', n: 'Stabiliser', t: 'Keeps the hole straight, even in faults and salt, so it pays more', once: 1 },
     { id: 'core', n: 'Core barrel', t: 'Finds pay three times as much', once: 1 },
     { id: 'bop', n: 'Blowout preventer', t: 'Shuts in the next 2 gas kicks', use: ['gas'] },
     { id: 'det', n: 'Gas detector', t: 'Gas and water show up early', use: ['gas', 'water', 'trap'], once: 1 },
@@ -339,10 +339,11 @@ const GEO = {
     { id: 'steam', n: 'Steam separator', t: 'Thermal water pays more than double', use: ['hot'], once: 1 },
     { id: 'cool', n: 'Mud cooler', t: 'Hot rock no longer eats your mud', hotter: 200, once: 1 }
   ],
-  MUD: [
-    { id: 'bent', n: 'Bentonite', t: 'Full tank. No special powers.' },
-    { id: 'brine', n: 'Salt brine', t: 'Safe in rock salt, and clay sticks less. Tank 15% smaller.' },
-    { id: 'heavy', n: 'Heavy mud', t: 'Holds back water and gas. Slower, and caves swallow twice as much.' }
+  MUD: [ // new ones go at the end, saves store the position. why = shown when it suits the site
+    { id: 'bent', n: 'Bentonite', t: 'Full tank. No special powers.', why: 'a bit of everything, so take the full tank.' },
+    { id: 'brine', n: 'Salt brine', t: 'Rock salt pays heat and mud instead of hurting, and clay hardly sticks. Tank 5% smaller.', why: 'there is salt or sticky ground below.' },
+    { id: 'heavy', n: 'Heavy mud', t: 'Holds back water and gas, and each one pays heat and mud. A little slower, and caves swallow more.', why: 'there is water or gas under pressure below.' },
+    { id: 'poly', n: 'Polymer mud', t: 'The bit lasts three times as long. Springs and gas kicks cost more mud.', why: 'hard rock that eats bits.' }
   ],
   RANK: [[0, 'Trainee'], [400, 'Rig hand'], [1200, 'Driller'], [3000, 'Shift leader'], [6500, 'Drilling engineer'], [12000, 'Chief geologist'], [20000, 'Legend of the deep']]
 };
